@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Notes App - نورهان هاني أبو ساطي</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📒 Notes App - نورهان هاني أبو ساطي</h1>
+        <form action="/add" method="POST">
+            <input type="text" name="content" placeholder="اكتب ملاحظة جديدة" required>
+            <button type="submit">إضافة</button>
+        </form>
+
+        <ul class="notes-list">
+            {% for note in notes %}
+                <li>
+                    {{ note[1] }}
+                    <a href="/delete/{{ note[0] }}">❌</a>
+                </li>
+            {% else %}
+                <p>لا توجد ملاحظات</p>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
